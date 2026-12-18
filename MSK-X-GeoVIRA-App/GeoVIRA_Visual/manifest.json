@@ -1,0 +1,201 @@
+{
+  "encoder": "MedImageInsight-v1.0.0",
+  "selection": "matched condition, minimum validation selection score per task and seed; no retraining",
+  "checkpoints": [
+    {
+      "interface": "global",
+      "task": "foot",
+      "seed": 17,
+      "path": "models/global/foot_seed_17.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_frozen_vision_fusion_medimageinsight/foot/matched/checkpoints/pipeline_seed_17_trial_5.pt",
+      "trial": 5,
+      "validation_selection_score": 2.525055051542992,
+      "sha256": "495d94f5e22d86c42334ab25e1c44ebf366595fcc1a48f37285eb1d900151c1d"
+    },
+    {
+      "interface": "global",
+      "task": "foot",
+      "seed": 42,
+      "path": "models/global/foot_seed_42.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_frozen_vision_fusion_medimageinsight/foot/matched/checkpoints/pipeline_seed_42_trial_0.pt",
+      "trial": 0,
+      "validation_selection_score": 2.812618514133054,
+      "sha256": "b10681369312138ce6a22976dd5c9630c94fdaeb0a7d7f5292eb43f38a56ac69"
+    },
+    {
+      "interface": "global",
+      "task": "foot",
+      "seed": 73,
+      "path": "models/global/foot_seed_73.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_frozen_vision_fusion_medimageinsight/foot/matched/checkpoints/pipeline_seed_73_trial_6.pt",
+      "trial": 6,
+      "validation_selection_score": 2.8953636032204297,
+      "sha256": "306a1dcf4a4162fc458112e405b65ca030fe3ce89458a7a22a2168496291c724"
+    },
+    {
+      "interface": "global",
+      "task": "cobb",
+      "seed": 17,
+      "path": "models/global/cobb_seed_17.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_frozen_vision_fusion_medimageinsight/cobb/matched/checkpoints/pipeline_seed_17_trial_8.pt",
+      "trial": 8,
+      "validation_selection_score": 4.365412612756093,
+      "sha256": "6104787b117b527205d12d5def24d6de514e21d79b33c5d6e1423ba97e7f4430"
+    },
+    {
+      "interface": "global",
+      "task": "cobb",
+      "seed": 42,
+      "path": "models/global/cobb_seed_42.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_frozen_vision_fusion_medimageinsight/cobb/matched/checkpoints/pipeline_seed_42_trial_8.pt",
+      "trial": 8,
+      "validation_selection_score": 4.753022690614064,
+      "sha256": "fadc9f96334d8fa98cb15f1c4909ef83419e4268c7b17233754952f560081c99"
+    },
+    {
+      "interface": "global",
+      "task": "cobb",
+      "seed": 73,
+      "path": "models/global/cobb_seed_73.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_frozen_vision_fusion_medimageinsight/cobb/matched/checkpoints/pipeline_seed_73_trial_6.pt",
+      "trial": 6,
+      "validation_selection_score": 4.946522944503361,
+      "sha256": "ec64a17478e083807a76643f8b102773035aeebe81fef7e1eac7820c8ccf24cd"
+    },
+    {
+      "interface": "latent",
+      "task": "foot",
+      "seed": 17,
+      "path": "models/latent/foot_seed_17.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_mii_cross_attention/foot/matched/checkpoints/pipeline_seed_17_trial_8.pt",
+      "trial": 8,
+      "validation_selection_score": 2.51950978747634,
+      "sha256": "631b917f0aacc1a661b28c5a06c46f6428f56be0072c7e267959b3c658bf9583"
+    },
+    {
+      "interface": "latent",
+      "task": "foot",
+      "seed": 42,
+      "path": "models/latent/foot_seed_42.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_mii_cross_attention/foot/matched/checkpoints/pipeline_seed_42_trial_5.pt",
+      "trial": 5,
+      "validation_selection_score": 2.5537081270716913,
+      "sha256": "c7560e09439e8a95131321eadf1876c68fd0151de88ed71d1869250fe31e0b70"
+    },
+    {
+      "interface": "latent",
+      "task": "foot",
+      "seed": 73,
+      "path": "models/latent/foot_seed_73.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_mii_cross_attention/foot/matched/checkpoints/pipeline_seed_73_trial_5.pt",
+      "trial": 5,
+      "validation_selection_score": 2.6952974193317947,
+      "sha256": "11406c497196c4c90e2012b4411ad91d17e4b3788a3e0b4c5e6f9e4cc5c47d72"
+    },
+    {
+      "interface": "latent",
+      "task": "cobb",
+      "seed": 17,
+      "path": "models/latent/cobb_seed_17.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_mii_cross_attention/cobb/matched/checkpoints/pipeline_seed_17_trial_3.pt",
+      "trial": 3,
+      "validation_selection_score": 4.36808928516176,
+      "sha256": "5b56e378361b573c3fa52a45c65510d576131b2db31582466cee5744f1f9b4da"
+    },
+    {
+      "interface": "latent",
+      "task": "cobb",
+      "seed": 42,
+      "path": "models/latent/cobb_seed_42.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_mii_cross_attention/cobb/matched/checkpoints/pipeline_seed_42_trial_3.pt",
+      "trial": 3,
+      "validation_selection_score": 4.147248062822554,
+      "sha256": "55282c66bd781c7f527e6690e0e016b99752b79cfbe3f8cf7dbbac2ac7f53231"
+    },
+    {
+      "interface": "latent",
+      "task": "cobb",
+      "seed": 73,
+      "path": "models/latent/cobb_seed_73.pt",
+      "archive_path": "caxp/outputs/benchmarks/predicted_landmark_mii_cross_attention/cobb/matched/checkpoints/pipeline_seed_73_trial_5.pt",
+      "trial": 5,
+      "validation_selection_score": 4.167483217186398,
+      "sha256": "ac6d0f270e5a1d2148eb2b011d72fb71f738a8a2f10c26eb44864f123332312d"
+    },
+    {
+      "interface": "aligned",
+      "task": "foot",
+      "seed": 17,
+      "path": "models/aligned/foot_seed_17.pt",
+      "archive_path": "caxp/outputs/benchmarks/hvangle_axis_aligned_mii/axis_aligned_matched/checkpoints/pipeline_seed_17_trial_5.pt",
+      "trial": 5,
+      "validation_selection_score": 2.421911360912545,
+      "sha256": "2c6efb7c5e20709bc1dc4fe6611734bbfcf514342e99599d3184565a926382a3"
+    },
+    {
+      "interface": "aligned",
+      "task": "foot",
+      "seed": 42,
+      "path": "models/aligned/foot_seed_42.pt",
+      "archive_path": "caxp/outputs/benchmarks/hvangle_axis_aligned_mii/axis_aligned_matched/checkpoints/pipeline_seed_42_trial_6.pt",
+      "trial": 6,
+      "validation_selection_score": 2.514380554127139,
+      "sha256": "79e74ecde4a2f17ded991f43aa76f893f639ff0220e0b6b474ac2408ef60e0ea"
+    },
+    {
+      "interface": "aligned",
+      "task": "foot",
+      "seed": 73,
+      "path": "models/aligned/foot_seed_73.pt",
+      "archive_path": "caxp/outputs/benchmarks/hvangle_axis_aligned_mii/axis_aligned_matched/checkpoints/pipeline_seed_73_trial_6.pt",
+      "trial": 6,
+      "validation_selection_score": 2.4998412818409674,
+      "sha256": "352381ae9e69bfec794704952fe5c3e00e9bb47928cd887490a8afb9623fa63a"
+    },
+    {
+      "interface": "aligned",
+      "task": "cobb",
+      "seed": 17,
+      "path": "models/aligned/cobb_seed_17.pt",
+      "archive_path": "caxp/outputs/benchmarks/aasce_cobb_measurement_line_mii/cobb_axis_aligned_matched/checkpoints/seed_17_trial_8.pt",
+      "trial": 8,
+      "validation_selection_score": 4.732636749744415,
+      "sha256": "5727f63a1a5dfa5daac706303e3bc07e1a209fc6025e07a927b3e2bd42c335e9"
+    },
+    {
+      "interface": "aligned",
+      "task": "cobb",
+      "seed": 42,
+      "path": "models/aligned/cobb_seed_42.pt",
+      "archive_path": "caxp/outputs/benchmarks/aasce_cobb_measurement_line_mii/cobb_axis_aligned_matched/checkpoints/seed_42_trial_5.pt",
+      "trial": 5,
+      "validation_selection_score": 3.8072968655162387,
+      "sha256": "d0e4bc59f3433376079d17b1388238429455371723a3028958c9b876c07d27b2"
+    },
+    {
+      "interface": "aligned",
+      "task": "cobb",
+      "seed": 73,
+      "path": "models/aligned/cobb_seed_73.pt",
+      "archive_path": "caxp/outputs/benchmarks/aasce_cobb_measurement_line_mii/cobb_axis_aligned_matched/checkpoints/seed_73_trial_6.pt",
+      "trial": 6,
+      "validation_selection_score": 4.231475969155629,
+      "sha256": "59fcc8963f206acafed7624867637d565cc2eeeffbf4c9a8161ed42a04dfbe7d"
+    }
+  ],
+  "encoder_files": [
+    {
+      "path": "models/image_encoder/config.yaml",
+      "sha256": "fb1ef53988b0128b4ef5ad829862cc80347cc8f4b009cdc70d8534f797c2851c"
+    },
+    {
+      "path": "models/image_encoder/medimageinsigt-v1.0.0.pt",
+      "sha256": "5eeda63bf616a61664bc95b2c09d3b3d7125209e635678bd3f5f324e9bdb1414"
+    }
+  ],
+  "model_code_sources": {
+    "code/global_model.py": "train_predicted_landmark_frozen_vision_fusion.py: GAEFrozenVisionFusion",
+    "code/latent_model.py": "train_predicted_landmark_mii_cross_attention.py: MIICrossAttentionGAE",
+    "code/aligned_model.py": "train_hvangle_axis_aligned_mii.py: AxisAlignedGAE; train_aasce_cobb_measurement_line_mii.py: CobbLineAlignedGAE"
+  }
+}

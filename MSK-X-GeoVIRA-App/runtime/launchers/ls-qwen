@@ -1,0 +1,8 @@
+llama-server \
+  -m ~/models/qwen4-35b-uncensored/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf \
+  --mmproj ~/models/qwen4-35b-uncensored/mmproj-Qwen4-35B-A3B-Q8_0.gguf \
+  --alias qwen4-35b-uncensored \
+  --host 127.0.0.1 --port 8080 \
+  --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+  --jinja -c 32768 \
+  --temp 1.0 --top-p 0.95 --top-k 20

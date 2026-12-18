@@ -1,0 +1,64 @@
+{
+  "models": {
+    "foot_detector.pt": {
+      "sha256": "d126c3e00aef4563a155ed06127f3b03c7995eb72f1a52bcbbfae5141ba92cf3",
+      "bytes": 113268306,
+      "seed": 17,
+      "source_filename": "checkpoint.pt"
+    },
+    "foot_rage.pt": {
+      "sha256": "cec6b3ff7884a335ed2c8b226678d74ef233587c2aa229b34486e34bc0035c96",
+      "bytes": 208036,
+      "seed": 17,
+      "source_filename": "pipeline_seed_17_trial_1.pt"
+    },
+    "cobb_detector.pt": {
+      "sha256": "0cbca4f92ae951318c4e9392968cd612f5046e77e9e899dc8cf7a549178d31ef",
+      "bytes": 121072146,
+      "seed": 17,
+      "source_filename": "checkpoint.pt"
+    },
+    "cobb_rage.pt": {
+      "sha256": "93e5fe414598e01745b385af065c7825735dd1130e5478899e79d42b00ebccd4",
+      "bytes": 264425,
+      "seed": 17,
+      "source_filename": "detector_17_seed_17_trial_6.pt"
+    }
+  },
+  "example_sources": {
+    "foot.jpg": "HVAngleEst: IMG000005.jpg",
+    "spine.jpg": "AASCE: sunhl-1th-26-Jul-2016-89 B AP.jpg",
+    "foot_01.jpg": "HVAngleEst: IMG000317.jpg",
+    "foot_02.jpg": "HVAngleEst: IMG000992.jpg",
+    "foot_03.jpg": "HVAngleEst: IMG001358.jpg",
+    "cobb_01.jpg": "AASCE: sunhl-1th-21-Jul-2016-23 A AP.jpg",
+    "cobb_02.jpg": "AASCE: sunhl-1th-10-Jan-2017-239 C AP.jpg",
+    "cobb_03.jpg": "AASCE: sunhl-1th-21-Nov-2016-140 B AP.jpg"
+  },
+  "example_files": {
+    "foot_01.jpg": {
+      "sha256": "44f4ce7fe842d33db659d77f88ff7f2b80dfae501c796f9b1af5edd2afe7ada4",
+      "bytes": 78377
+    },
+    "foot_02.jpg": {
+      "sha256": "abacb5859d708f631f42259bf43072c2291ad5e1e3615967a860ca0290fef85e",
+      "bytes": 58201
+    },
+    "foot_03.jpg": {
+      "sha256": "a8a5447075651b9728739ee91841e6a27edbbc238eab18dcb4f4e87fcb5b0080",
+      "bytes": 35104
+    },
+    "cobb_01.jpg": {
+      "sha256": "8a40cbb649ab9feef061d08831a77d73ab340547cd22a89201e292b6207bcf96",
+      "bytes": 123712
+    },
+    "cobb_02.jpg": {
+      "sha256": "4afd051bec15331652ff04c6b68ee1f56e84241d950936dd2f6f3e6cf98b945a",
+      "bytes": 150013
+    },
+    "cobb_03.jpg": {
+      "sha256": "3dce6d81a8546d0acc54f639d8828b34a988d1cdfa7957878ce32c15dbb33f62",
+      "bytes": 89545
+    }
+  }
+}

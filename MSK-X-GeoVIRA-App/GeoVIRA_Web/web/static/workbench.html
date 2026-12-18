@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>X-ray Workbench</title>
+<link rel="stylesheet" href="/static/workbench.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1><span>GeoVIRA</span> X-ray workbench</h1>
+      <div class="sub">UMKC–CMRI &nbsp; / &nbsp; Genesis CAxP &nbsp; / &nbsp; Local research workspace</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="server" id="srv-med">
+      <span class="dot checking" aria-hidden="true"></span>
+      <span class="who">MedGemma 2</span>
+      <span class="where">127.0.0.1:8083</span>
+      <span class="state">checking…</span>
+    </div>
+    <div class="server" id="srv-geo">
+      <span class="dot checking"></span><span class="who">GeoVIRA</span><span class="state">checking…</span>
+    </div>
+    <div class="server" id="srv-qwen">
+      <span class="dot checking" aria-hidden="true"></span>
+      <span class="who">Qwen4</span>
+      <span class="where">127.0.0.1:8080</span>
+      <span class="state">checking…</span>
+    </div>
+    <a class="btn manage" href="/models" target="_blank" rel="noopener">Manage models ↗</a>
+    <button class="icon-btn" id="btn-refresh" type="button">Refresh</button>
+  </div>
+
+  <div class="disclaimer" role="note">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <div><strong>Research only.</strong> Use de-identified images. A clinician must verify findings and angles against the radiograph before use.</div>
+  </div>
+
+  <div class="steps" aria-label="Workflow">
+    <div class="step active" id="step1"><span class="n">1</span> Read study</div>
+    <div class="step" id="step2"><span class="n">2</span> Measure angles</div>
+    <div class="step" id="step3"><span class="n">3</span> Draft report</div>
+    <div class="step" id="step4"><span class="n">4</span> Review &amp; export</div>
+  </div>
+
+  <div id="activity" role="status" class="hidden"><span id="activity-label"></span><button class="btn danger hidden" id="btn-cancel" type="button">Cancel</button></div>
+  <div class="grid">
+
+    <!-- ============ left column: study + MedGemma category & findings ============ -->
+    <div class="col-stack">
+    <section class="panel" aria-labelledby="h-study">
+      <div class="panel-head">
+        <div class="row"><h2 id="h-study">Study</h2><span class="badge human">Human input</span></div>
+        
+      </div>
+      <div class="panel-body">
+
+        <p class="well-label"><span class="t">Current study</span></p>
+        <div class="drop" id="drop-current" tabindex="0" role="button" aria-label="Upload current study image">
+          <div>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+            <div class="big">Drop an X-ray here, or click to choose</div>
+            <div class="hint">PNG / JPEG · you can also paste an image anywhere on this page</div>
+          </div>
+        </div>
+        <div class="preview hidden" id="prev-current">
+          <img id="img-current" alt="Current study image">
+          <div class="filebar">
+            <span class="name" id="name-current"></span><span id="dims-current"></span>
+            <span class="spacer"></span>
+            <button type="button" data-act="invert" data-slot="current">Invert</button>
+            <button type="button" data-act="zoom" data-slot="current">Enlarge</button>
+            <button type="button" data-act="remove" data-slot="current">Remove</button>
+          </div>
+        </div>
+        <input type="file" id="file-current" accept="image/png,image/jpeg" class="hidden">
+
+        <div class="sample-heading"><strong>200 sample images</strong><button type="button" class="icon-btn" id="shuffle">Shuffle</button></div>
+        <div class="samples">
+          <button type="button" data-sample="foot-1" data-task="foot"><img alt="" src="/api/example?task=foot&amp;id=foot-1">Foot 1</button>
+<button type="button" data-sample="foot-2" data-task="foot"><img alt="" src="/api/example?task=foot&amp;id=foot-2">Foot 2</button>
+<button type="button" data-sample="foot-3" data-task="foot"><img alt="" src="/api/example?task=foot&amp;id=foot-3">Foot 3</button>
+<button type="button" data-sample="cobb-1" data-task="cobb"><img alt="" src="/api/example?task=cobb&amp;id=cobb-1">Spine 1</button>
+<button type="button" data-sample="cobb-2" data-task="cobb"><img alt="" src="/api/example?task=cobb&amp;id=cobb-2">Spine 2</button>
+<button type="button" data-sample="cobb-3" data-task="cobb"><img alt="" src="/api/example?task=cobb&amp;id=cobb-3">Spine 3</button>
+          <small>100 foot · 100 spine. Selected for low error. Shuffle keeps your study open. Choosing a thumbnail replaces it.</small>
+        </div>
+        <details class="extra"><summary>Prior study · optional comparison</summary>
+                <div class="drop small" id="drop-prior" tabindex="0" role="button" aria-label="Upload prior study image">
+          <div>
+            <div class="big" style="margin-top:0">Drop a prior image, or click to choose</div>
+            <div class="hint">MedGemma will be asked what changed</div>
+          </div>
+        </div>
+        <div class="preview small hidden" id="prev-prior">
+          <img id="img-prior" alt="Prior study image">
+          <div class="filebar">
+            <span class="name" id="name-prior"></span><span id="dims-prior"></span>
+            <span class="spacer"></span>
+            <button type="button" data-act="invert" data-slot="prior">Invert</button>
+            <button type="button" data-act="zoom" data-slot="prior">Enlarge</button>
+            <button type="button" data-act="remove" data-slot="prior">Remove</button>
+          </div>
+        </div>
+        <input type="file" id="file-prior" accept="image/png,image/jpeg" class="hidden">
+
+</details>
+        <label class="field">
+          <span class="t">Exam type</span>
+          <select id="exam">
+            <option>MSK X-ray — category by MedGemma</option>
+            <option>Spine X-ray</option>
+            <option>Foot X-ray</option>
+            <option>Other MSK X-ray</option>
+            <option>Chest X-ray</option>
+            <option>Abdominal X-ray</option>
+            <option>Other radiograph</option>
+            <option>Other medical image</option>
+          </select>
+          
+        </label>
+
+        <label class="field">
+          <span class="t">Your notes <span class="badge human">Human</span></span>
+          <textarea id="notes" rows="2" placeholder="Your own observations, clinical question, relevant history… e.g. “Adolescent, follow-up scoliosis film — confirm category and check the curve apex.”"></textarea>
+          
+        </label>
+
+        <div class="btn-row" style="margin-top:18px">
+          <button class="btn primary" id="btn-pipeline" type="button" disabled>Read with MedGemma</button>
+        </div>
+        <div class="btn-row">
+          
+          <button class="btn" id="btn-clear" type="button">Clear study</button>
+        </div>
+        <p class="run-note" id="run-note">Add a current study image to begin.</p>
+        <div class="error" id="error-box" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- ============ left column (continued): MedGemma ============ -->
+    <section class="panel" aria-labelledby="h-med">
+      <div class="panel-head">
+        <div class="row">
+          <h2 id="h-med">Draft findings</h2>
+          <span class="badge med">MedGemma 2 · :8083</span>
+          <span class="meta" id="meta-med"></span>
+        </div>
+        
+      </div>
+      <div class="panel-body">
+        <div class="cat-banner hidden" id="category-chip" role="status"></div>
+        <details class="think hidden" id="think-med-wrap">
+          <summary>Model reasoning trace</summary>
+          <div class="think-body" id="think-med"></div>
+        </details>
+        <div class="output" id="out-med">
+          <div class="empty"><div class="big">No category or findings yet</div>Run MedGemma and it will name the X-ray category first, then draft findings.</div>
+        </div>
+        <textarea class="edit hidden" id="edit-med" aria-label="Edit MedGemma findings"></textarea>
+        <div class="btn-row">
+          <button class="btn med" id="btn-med" type="button" disabled>Run MedGemma</button>
+          <button class="btn hidden" id="btn-edit-med" type="button">Edit findings</button>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /left column -->
+
+    <!-- ============ middle column: GeoVIRA geometric measurement ============ -->
+    <section class="panel" aria-labelledby="h-geo">
+      <div class="panel-head">
+        <div class="row">
+          <h2 id="h-geo">Measure angles</h2>
+          <span class="badge geo">GeoVIRA</span>
+        </div>
+        
+      </div>
+      <div class="panel-body">
+        <div id="viewer">
+          <div id="viewport" tabindex="0" aria-label="Current radiograph. Scroll to pan when zoomed.">
+            <div id="placeholder"><svg width="84" height="84" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 27V9h18m26 0h18v18M9 53v18h18m26 0h18V53"/><path d="M19 30l25 15 17-26M44 45l-9 18" stroke="#67d3bc"/><g fill="#67d3bc" stroke="none"><circle cx="19" cy="30" r="3"/><circle cx="44" cy="45" r="3"/><circle cx="61" cy="19" r="3"/><circle cx="35" cy="63" r="3"/></g></svg>
+            <strong>Current radiograph</strong><span>Upload an image or choose an example</span></div>
+            <svg id="overlay" class="hidden" role="img" aria-label="Current study with predicted geometry">
+              <image id="overlay-image"></image><g id="axes"></g>
+            </svg>
+          </div>
+          <div class="tools">
+            <button id="zoom-out" aria-label="Zoom out">−</button><button id="fit" title="Reset zoom">100%</button><button id="zoom-in" aria-label="Zoom in">+</button>
+            <button id="toggle-axes" aria-pressed="true">Overlay</button><button id="expand">Expand</button>
+          </div>
+          <div id="legend"></div>
+        </div>
+        <div id="geo-category" role="status"></div>
+        <div id="route-warning" class="disclaimer hidden" role="alert"></div>
+        <label class="field">
+          <span class="t">Category for measurement</span>
+          <select id="geo-category-select">
+            <option value="auto">Auto — from MedGemma / exam type</option>
+            <option value="Spine">Spine — measure Cobb angle</option>
+            <option value="Foot">Foot — measure HVA &amp; IMA</option>
+            <option value="Other MSK">Other MSK</option>
+            <option value="Non-MSK">Non-MSK / uncertain</option>
+          </select>
+          
+        </label>
+
+        <label>Angle model
+<select id="angle-model" style="width:100%;padding:8px;border-radius:6px;margin:4px 0 10px">
+<option value="paper">Paper choice · Aligned foot / Latent spine</option>
+<option value="global">GeoVIRA-Global</option>
+<option value="latent">GeoVIRA-Latent</option>
+<option value="aligned">GeoVIRA-Aligned</option>
+<option value="rage">RAGE · geometry only</option>
+</select></label>
+<button class="btn primary" id="measure" disabled>Measure current image</button>
+        <p class="geo-note" role="status" id="measure-status"></p>
+        <div id="geo-spine" class="hidden">
+          <div class="measure-grid">
+            <label class="field">
+              <span class="t">Cobb angle (°)</span>
+              <input type="number" id="m-cobb" min="0" max="180" step="any" inputmode="decimal" placeholder="e.g. 24.5">
+            </label>
+            <label class="field">
+              <span class="t">End vertebrae</span>
+              <input type="text" id="m-cobb-levels" placeholder="e.g. T5–L1">
+            </label>
+          </div>
+          <label class="field">
+            <span class="t">Curve direction</span>
+            <select id="m-cobb-direction">
+              <option value="">Not recorded</option>
+              <option>Right-convex (dextroscoliosis)</option>
+              <option>Left-convex (levoscoliosis)</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="geo-foot" class="hidden">
+          <label class="field">
+            <span class="t">Foot</span>
+            <select id="m-foot-side">
+              <option value="">Not recorded</option>
+              <option>Left foot</option>
+              <option>Right foot</option>
+            </select>
+          </label>
+          <div class="measure-grid">
+            <label class="field">
+              <span class="t">HVA — hallux valgus angle (°)</span>
+              <input type="number" id="m-hva" min="0" max="180" step="any" inputmode="decimal" placeholder="e.g. 28.0">
+            </label>
+            <label class="field">
+              <span class="t">IMA — intermetatarsal angle (°)</span>
+              <input type="number" id="m-ima" min="0" max="180" step="any" inputmode="decimal" placeholder="e.g. 13.5">
+            </label>
+          </div>
+        </div>
+
+        <div id="geo-other" class="hidden">
+          <p class="geo-note" style="margin-top:14px">No standard GeoVIRA angle protocol for this category yet (Cobb for spine; HVA/IMA for foot). Record any other geometric quantity GeoVIRA produced:</p>
+          <div class="measure-grid">
+            <label class="field">
+              <span class="t">Quantity</span>
+              <input type="text" id="m-other-name" placeholder="e.g. Mechanical axis angle">
+            </label>
+            <label class="field">
+              <span class="t">Value</span>
+              <input type="text" id="m-other-value" placeholder="e.g. 4.2°">
+            </label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="t">GeoVIRA run <span class="opt" style="color:var(--muted);font-weight:400">(optional, for traceability)</span></span>
+          <input type="text" id="m-run" placeholder="Optional external run identifier">
+        </label>
+
+        <div class="measure-summary" id="measure-summary" role="status">
+          No measurement recorded yet.
+        </div>
+
+        <p class="geo-note"><a href="/" target="_blank" rel="noopener">Standalone viewer &amp; CSV export ↗</a></p>
+      </div>
+    </section>
+
+    <!-- ============ right column: Draft report + clinician endorsement ============ -->
+    <section class="panel col-report" aria-labelledby="h-qwen">
+      <div class="panel-head">
+        <div class="row">
+          <h2 id="h-qwen">Report draft</h2>
+          <span class="badge qwen">Qwen4 · :8080</span>
+          <span class="badge cat" id="iteration-badge">Run 1 · initial</span>
+          <span class="badge stale hidden" id="badge-stale">Inputs changed · recompose</span>
+          <span class="meta" id="meta-qwen"></span>
+        </div>
+        
+      </div>
+      <div class="panel-body">
+        <details class="think hidden" id="think-qwen-wrap">
+          <summary>Model reasoning trace</summary>
+          <div class="think-body" id="think-qwen"></div>
+        </details>
+        <div class="output" id="out-qwen">
+          <div class="empty"><div class="big">No report yet</div>Review the findings and measurements before composing the report.</div>
+        </div>
+        <div id="angle-check" class="disclaimer hidden" role="alert"></div>
+        <textarea class="edit hidden" id="edit-qwen" aria-label="Edit Draft report"></textarea>
+        <div class="btn-row">
+          <button class="btn" id="btn-qwen" type="button" disabled>Compose report with Qwen4</button>
+          <button class="btn hidden" id="btn-edit-qwen" type="button">Edit report</button>
+        </div>
+
+        <div class="signoff">
+          <h3>Review &amp; export</h3>
+          <p>Check the draft against the image and angles. Add comments, then send feedback or record your decision.</p>
+          <div class="measure-summary" id="run-history" role="status" style="margin:0 0 6px"></div>
+          <label class="field" style="margin-top:0">
+            <span class="t">Clinician name <span class="opt" style="color:var(--muted);font-weight:400">(optional)</span></span>
+            <input type="text" id="reviewer" placeholder="e.g. Z. Chen" autocomplete="name">
+          </label>
+          <label class="field">
+            <span class="t">Clinician feedback / comments (required for sign-off) <span class="badge human">Clinician</span></span>
+            <textarea id="clinician-comments" rows="4" placeholder="e.g. “Category looks wrong — this is a foot, not spine. Re-check the first metatarsal and re-measure.” Feedback sent back is appended to the MedGemma request on the next run."></textarea>
+          </label>
+          <div class="btn-row">
+            <button class="btn" id="btn-feedback" type="button" disabled>Send feedback &amp; reread</button>
+          </div>
+          <p class="run-note" id="feedback-note">A changed protocol pauses reporting for a new measurement.</p>
+          <label class="field">
+            <span class="t">Endorsement</span>
+            <select id="endorsement">
+              <option value="">Select a decision…</option><option>Endorse</option>
+              <option>Endorse with reservations (see comments)</option>
+              <option>Do not endorse (see comments)</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button class="btn" id="btn-signoff" type="button" disabled>Record decision</button>
+          </div>
+          <div class="signed" id="signed-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span id="signed-text"></span>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="btn-download" type="button" disabled style="width:auto">Download report (.md)</button>
+            <button class="btn" id="btn-copy" type="button" disabled>Copy markdown</button>
+          </div>
+          <p class="run-note" id="export-note">Record a decision to unlock export.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <details class="help">
+    <summary>Servers not responding? Start commands &amp; troubleshooting</summary>
+    <div class="help-body">
+      <p>Open <a href="/models" target="_blank" rel="noopener">Manage models ↗</a> to switch between automatic and manual operation. Automatic mode starts each model on demand. Manual mode requires a running server for each step. GeoVIRA works independently.</p>
+      <p>For an external server, check the port and model alias before use. The workbench cannot stop servers started elsewhere.</p>
+      <p><strong>Measure angles (middle panel).</strong> MedGemma first identifies the X-ray category: a spine image routes to the Cobb angle, a foot image to HVA and IMA. Select the measurement button to run the local detector and selected angle model. Paper choice uses the lowest mean error in WACV Table 3 across three seeds. This app runs seed 17. The prior image is excluded.</p>
+
+    </div>
+  </details>
+
+  <footer>
+    Images and notes are sent only to the project’s own model servers — nothing goes to third-party services. GeoVIRA runs locally on the current image.<br>
+    Research and education use. Not a medical device; not a substitute for a clinician’s read.
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged study image">
+  <img id="lightbox-img" alt="Enlarged study image">
+  <button type="button" id="lightbox-close">Close</button>
+</div>
+
+<script src="/static/measurement.js"></script><script src="/static/report-check.js"></script><script src="/static/viewer.js"></script><script src="/static/workbench.js"></script>
+</body>
+</html>

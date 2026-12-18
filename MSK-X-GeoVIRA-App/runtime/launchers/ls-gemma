@@ -1,0 +1,8 @@
+#!/bin/sh
+exec llama-server \
+  -m ~/models/medgemma-2-e4b/medgemma-2-E4B-it-Q8_0.gguf \
+  --mmproj ~/models/medgemma-2-e4b/mmproj-medgemma-2-E4B-it-Q8_0.gguf \
+  --alias medgemma-2-e4b \
+  --host 127.0.0.1 --port 8083 \
+  --jinja -c 32768 \
+  --temp 1.0 --top-p 0.95 --top-k 64

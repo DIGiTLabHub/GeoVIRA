@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Local models · GeoVIRA</title>
+<link rel="stylesheet" href="/static/workbench.css">
+<link rel="stylesheet" href="/static/models.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <h1><span>GeoVIRA</span> Local models</h1>
+    <button id="refresh" class="icon-btn">Refresh</button>
+  </header>
+  <p>Keep your study open in the original tab. These controls apply to all tabs on this server.</p>
+  <section class="panel mode">
+    <div>
+      <h2>Automatic switching</h2>
+      <p id="explanation">Checking settings…</p>
+    </div>
+    <button id="mode" role="switch" aria-label="Automatic switching" aria-checked="false" disabled>…</button>
+  </section>
+  <p role="status" id="message">Connecting to the local server…</p>
+  <section id="models" aria-label="Language models"></section>
+  <template id="row">
+    <article class="panel model">
+      <div><h2></h2><p class="role"></p><small class="mono"></small></div>
+      <div class="state"><span class="dot"></span><strong></strong><small></small></div>
+      <button class="btn"></button>
+    </article>
+  </template>
+  <article class="panel model">
+    <div><h2>GeoVIRA</h2><p>Landmark detection and angle measurement</p><small class="mono" id="address"></small></div>
+    <div class="state"><span class="dot checking"></span><strong id="geo">Checking</strong><small>Runs with Flask</small></div>
+    <a class="btn" href="/" target="_blank" rel="noopener">Viewer ↗</a>
+  </article>
+  <aside>Starting a different model releases the one this app started. External servers stay under their owner's control. OpenMed is available for separate testing. It does not replace MedGemma in the workbench.</aside>
+  <p><a href="/workbench" target="_blank" rel="noopener">Open a new workbench ↗</a></p>
+</main>
+<script src="/static/models.js"></script>
+</body>
+</html>

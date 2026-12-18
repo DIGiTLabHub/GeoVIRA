@@ -1,0 +1,8 @@
+llama-server \
+  -m "$HOME/models/openmed-qwen3.5-2b-medvl/qwen3.5-2b-medvl-q8_0.gguf" \
+  --mmproj "$HOME/models/openmed-qwen3.5-2b-medvl/mmproj-qwen3.5-2b-medvl-f16.gguf" \
+  --alias openmed-medvl \
+  --host 127.0.0.1 --port 8082 \
+  --jinja --reasoning off --ui \
+  --ctx-size 8192 --parallel 1
+

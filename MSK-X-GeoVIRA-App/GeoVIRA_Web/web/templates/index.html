@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoVIRA · Angle measurement</title><link rel="stylesheet" href="/static/app.css?v=mode-reset1"></head>
+<body>
+<header><a class="brand" href="/" aria-label="GeoVIRA home"><span class="brand-icon">⌁</span>GeoVIRA<span class="brand-note">RADIOGRAPHIC MEASUREMENT</span></a><span class="local-label"><i></i> <a href="/workbench">Open X-ray Workbench →</a></span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">GEOMETRY IN VIEW</p><h1>From radiograph to measurement.</h1><p class="subhead">Measure HVA and IMA from a foot X-ray.<br>Or select spine mode for eight-point Cobb measurement.</p></div><div class="model-note" id="model-note"><span class="mini-label">ACTIVE MODEL</span><strong>GeoVIRA <span>Joint HVA + IMA prediction</span></strong><span>One angle model · two outputs</span></div></section>
+<div class="task-switch" role="group" aria-label="Measurement mode"><button id="mode-foot" class="selected" type="button" aria-pressed="true">Foot · HVA / IMA</button><button id="mode-cobb" type="button" aria-pressed="false">Spine · Cobb</button></div>
+<div class="workspace">
+<section class="viewer-panel" aria-label="Image workspace">
+<div class="panel-head"><div><span class="panel-title">Radiograph</span><span id="file-meta" class="muted">No image selected</span></div><button id="replace" class="quiet hidden" type="button">Replace image</button></div>
+<div class="viewer" id="drop-zone">
+<div id="empty-state" class="empty-state"><div class="upload-icon"><svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 22V6m-6 6 6-6 6 6M6 21v5h20v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Your image, ready to measure.</h2><p id="upload-note">Drop a foot radiograph here<br>or select one from your computer.</p><button class="button light" id="choose" type="button">Choose image</button><span class="file-hint">JPG or PNG · up to 16 MB</span><button class="example" id="example" type="button">Try a sample</button></div>
+<svg id="image-stage" class="hidden" role="img" aria-label="Uploaded radiograph and predicted axes"><image id="xray-image"/><g id="axis-layer"></g></svg>
+<div class="scan hidden" id="scan-overlay"><div class="scan-line"></div><span>Detecting landmarks and measuring angles…</span></div>
+</div>
+<div class="viewer-footer"><div class="legend" id="legend"><span><i class="toe"></i>Great toe</span><span><i class="mt1"></i>MT1</span><span><i class="mt2"></i>MT2</span></div><label class="toggle"><input id="show-axes" type="checkbox" checked disabled>Show axes</label></div>
+<section class="example-library" aria-label="Selected low-error examples"><div class="example-heading"><strong>100 sample images</strong><button class="quiet" id="shuffle" type="button">Shuffle</button></div><div id="example-gallery" class="example-gallery"></div><p class="selection-note">Selected low-error cases. Shuffle changes the thumbnails and keeps the active image.</p></section>
+<input id="file-input" type="file" accept="image/jpeg,image/png" hidden>
+</section>
+<aside class="result-panel">
+<div class="result-heading"><p class="eyebrow">MEASUREMENTS</p><h2 id="measurement-title">HVA &amp; IMA</h2><p id="result-note">Choose an image to begin.</p></div>
+<div class="angle-card" id="hva-card"><div class="angle-label"><span class="angle-tag">HVA</span><span>Hallux valgus angle</span></div><div class="angle-value"><strong id="hva">—</strong><span>°</span></div><div class="angle-description">Great toe relative to the first metatarsal</div></div>
+<div class="angle-card" id="ima-card"><div class="angle-label"><span class="angle-tag mint">IMA</span><span>Intermetatarsal angle</span></div><div class="angle-value"><strong id="ima">—</strong><span>°</span></div><div class="angle-description">First relative to the second metatarsal</div></div>
+<div class="angle-card hidden" id="cobb-card"><div class="angle-label"><span class="angle-tag mint">COBB</span><span>Cobb angle</span></div><div class="angle-value"><strong id="cobb">—</strong><span>°</span></div><div class="angle-description">Predicted from eight Auto-EV-selected vertebral corners</div></div>
+<div id="reference-card" class="reference-card hidden"><span class="mini-label">DATASET REFERENCE</span><p id="reference-values"></p><p id="example-errors"></p><span class="reference-note">Selected low-error example</span></div>
+<label>Angle model
+<select id="angle-model" style="width:100%;padding:8px;border-radius:6px;margin:4px 0 10px">
+<option value="paper">Paper choice · Aligned foot / Latent spine</option>
+<option value="global">GeoVIRA-Global</option>
+<option value="latent">GeoVIRA-Latent</option>
+<option value="aligned">GeoVIRA-Aligned</option>
+<option value="rage">RAGE · geometry only</option>
+</select></label>
+<button id="analyze" class="button primary" type="button" disabled>Measure angles</button>
+<p id="status" class="status" role="status" aria-live="polite">Select a JPG or PNG radiograph.</p>
+<button id="download" type="button" class="download hidden">Download measurements · CSV</button>
+<div class="process-note" id="process-note"><span class="mini-label">HOW IT WORKS</span><p>The landmark detector locates six endpoints. The selected model then predicts HVA and IMA together. Both angles are displayed above in degrees.</p></div>
+</aside></div>
+<footer><span>GeoVIRA · Geometry–Visual Interfaces for Radiographic Angle Measurement</span><span id="task-footer">Foot · HVA / IMA</span></footer>
+</main><script src="/static/measurement.js"></script><script src="/static/app.js?v=2"></script></body></html>
