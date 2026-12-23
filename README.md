@@ -27,6 +27,12 @@ Sherwin Chan<sup>2</sup>
 
 </div>
 
+## Demo and Local App
+
+The [interactive demo](https://digitlabhub.github.io/GeoVIRA/) shows a possible workflow using saved outputs from selected musculoskeletal (MSK) X-ray cases.
+
+For live local inference, the [GeoVIRA workbench](MSK-X-GeoVIRA-App/README.md) uses MedGemma to draft X-ray findings, GeoVIRA to measure foot and spine angles, and Qwen4 to draft reports for review. The repository includes the app source and setup instructions. Running inference requires separately obtained model weights and other local assets.
+
 <p align="center">
 <img src="assets/net-wacv.png" width="100%" alt="GeoVIRA framework, Figure 1 from the paper">
 </p>
