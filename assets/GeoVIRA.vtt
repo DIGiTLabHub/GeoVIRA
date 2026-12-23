@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00.200 --> 00:02.824
+This is GeoVIRA, a local X-ray workbench.
+
+00:02.824 --> 00:07.699
+We'll follow one spine image from the
+first reading to a draft report.
+
+00:08.350 --> 00:11.076
+In the Study panel, choose Spine 1.
+
+00:11.076 --> 00:13.802
+You can also upload a de-identified image.
+
+00:13.802 --> 00:16.917
+The gallery examples were selected for low
+error.
+
+00:17.600 --> 00:20.635
+Check that the exam type says Spine X-ray.
+
+00:20.635 --> 00:22.532
+Then select Read with MedGemma.
+
+00:23.200 --> 00:26.726
+MedGemma proposes an image category and
+drafts findings.
+
+00:26.726 --> 00:30.693
+Before measuring, compare both with the
+study you opened.
+
+00:31.350 --> 00:33.716
+Here, MedGemma gets the exam wrong.
+
+00:33.716 --> 00:37.659
+It calls this a chest radiograph and
+assigns Other MSK.
+
+00:37.659 --> 00:40.420
+That would skip the Cobb measurement
+entirely.
+
+00:41.100 --> 00:43.941
+Look at the warning in the middle panel.
+
+00:43.941 --> 00:46.782
+The exam says Spine, but the findings
+disagree.
+
+00:47.450 --> 00:51.424
+Under Category for measurement, choose
+Spine, measure Cobb angle.
+
+00:51.424 --> 00:56.724
+That restores the correct tool, but the
+original text still needs attention.
+
+00:57.400 --> 01:00.514
+In Draft findings, select Edit findings.
+
+01:00.514 --> 01:03.108
+Remove the unsupported chest
+interpretation,
+
+01:03.108 --> 01:06.222
+including the claims about normal
+alignment.
+
+01:06.900 --> 01:10.384
+For this demonstration, I'll keep the
+category as Spine and
+
+01:10.384 --> 01:13.867
+ask for the angle and selected levels to
+be checked.
+
+01:13.867 --> 01:15.261
+Then click Done editing.
+
+01:15.950 --> 01:19.891
+In the middle panel, leave Angle model on
+Paper choice.
+
+01:19.891 --> 01:23.045
+For spine images, this uses the Latent
+model.
+
+01:23.045 --> 01:24.621
+Click Measure Cobb angle.
+
+01:25.300 --> 01:29.082
+On this image, GeoVIRA returns 39.10
+degrees.
+
+01:29.082 --> 01:32.865
+That's the model's estimate for this
+example.
+
+01:33.550 --> 01:35.391
+Select Expand and zoom in.
+
+01:35.391 --> 01:37.968
+The orange markers outline the upper
+vertebra,
+
+01:37.968 --> 01:40.914
+and the green markers outline the lower
+one.
+
+01:41.600 --> 01:44.080
+Switch Overlay off to see the image alone.
+
+01:44.080 --> 01:47.489
+Turn it back on to check the corners
+against the image.
+
+01:48.150 --> 01:51.522
+Close the viewer and select Compose report
+with Qwen4.
+
+01:51.522 --> 01:54.893
+It uses the edited findings and the
+recorded angle.
+
+01:55.550 --> 01:57.827
+Check the number in the report.
+
+01:57.827 --> 02:02.002
+It matches, but Qwen credits MedGemma for
+a correction I made.
+
+02:02.002 --> 02:03.141
+Select Edit report.
+
+02:03.800 --> 02:06.910
+I'll shorten the draft, clarify who
+corrected
+
+02:06.910 --> 02:10.463
+the error, and keep the unverified levels
+explicit.
+
+02:10.463 --> 02:11.796
+Click Done editing.
+
+02:12.450 --> 02:16.176
+Review and export requires comments and a
+decision.
+
+02:16.176 --> 02:18.506
+I'll leave this example unsigned.
+
+02:18.506 --> 02:23.164
+A qualified clinician must verify the
+image, findings, and measurement.
