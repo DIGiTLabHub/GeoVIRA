@@ -18,6 +18,7 @@ Sherwin Chan<sup>2</sup>
 </p>
 
 <p>
+<a href="https://digitlabhub.github.io/GeoVIRA/"><strong>Interactive demo &amp; video</strong></a> ·
 <a href="#main-results">Results</a> ·
 <a href="#installation">Installation</a> ·
 <a href="#getting-started">Getting Started</a> ·
