@@ -11,7 +11,33 @@
  <span class="word">X-ray workbench</span>
  <button id="watch"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="currentColor" fill="none"/><path d="M7 5L13 9 7 13Z" fill="currentColor"/></svg>Watch demo <span>2:25</span></button>
 </header>
-<section class="notice"><strong>Interactive demo</strong><span>Explore saved model outputs. No live inference or uploads. For research only.</span></section>
+<section class="notice" aria-label="About this research demo">
+ <div class="scope">
+  <strong>Interactive demo</strong>
+  <span>This example shows one possible workflow using saved outputs. No live inference or uploads. Research use only.</span>
+ </div>
+ <div class="context">
+  <div>Our research focuses on <b>GeoVIRA</b>, a framework for measuring angles on radiographs.
+  <br><b>Check MedGemma’s draft.</b> In our local runs, MedGemma has often misidentified the exam or described the image incorrectly. Verify each finding against the radiograph.</div>
+  <button id="cite" aria-haspopup="dialog">Cite GeoVIRA</button>
+ </div>
+</section>
+<dialog id="citation" aria-labelledby="citation-title">
+ <div class="bar"><strong id="citation-title">Suggested citation</strong><form method="dialog"><button>Close ✕</button></form></div>
+ <div class="reference">
+  Hongcheng Jiang, Cheng Han, ZhiQiang Chen, Dianxiang Xu, Caleb Grote, and Sherwin Chan.
+  <b>GeoVIRA: Geometry–Visual Interfaces for Radiographic Angle Measurement.</b>
+  Accepted at the FABRIC Workshop, IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW), 2027.
+  <pre><code>@inproceedings{jiang2027geovira,
+  title     = {{GeoVIRA}: Geometry--Visual Interfaces for Radiographic Angle Measurement},
+  author    = {Jiang, Hongcheng and Han, Cheng and Chen, ZhiQiang and Xu, Dianxiang and Grote, Caleb and Chan, Sherwin},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW)},
+  year      = {2027},
+  note      = {Accepted at the FABRIC Workshop, WACVW 2027}
+}</code></pre>
+  <a id="bib" download="jiang2027geovira.bib">Download BibTeX</a>
+ </div>
+</dialog>
 <main>
  <aside>
   <h2>Sample cases</h2>

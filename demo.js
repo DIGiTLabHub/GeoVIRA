@@ -172,3 +172,6 @@ for(const c of studies){
  name.append(info);b.append(img,name);b.onclick=()=>choose(c);$('cases').append(b);
 }
 choose(studies[0]);
+
+$('cite').onclick=()=>$('citation').showModal();
+$('bib').href='data:application/x-bibtex;charset=utf-8,'+encodeURIComponent(document.querySelector('#citation code').textContent+'\n');
