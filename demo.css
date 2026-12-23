@@ -85,3 +85,8 @@ footer a{color:var(--accent)}
 .reference pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f5;padding:14px;font-size:13px;border-radius:8px}
 .reference a{color:var(--accent);font-weight:650}
 @media(max-width:740px){.scope,.context{flex-direction:column;align-items:start;gap:6px}.context br{display:block}#cite{padding:6px 10px}.reference{padding:14px}}
+.cite-actions{position:relative;display:grid;justify-items:center;flex:none}
+#view-citation{font-size:12px;color:var(--accent);background:none;border:0;padding:4px;text-decoration:underline}
+#copy-status:not(:empty){position:absolute;bottom:calc(100% + 5px);white-space:nowrap;background:#123b39;color:white;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;pointer-events:none;box-shadow:0 3px 10px #061a2133}
+#copy-status:not(:empty)::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#123b39}
+#copy-help{color:#904c08}

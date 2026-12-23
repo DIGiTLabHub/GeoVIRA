@@ -173,5 +173,23 @@ for(const c of studies){
 }
 choose(studies[0]);
 
-$('cite').onclick=()=>$('citation').showModal();
-$('bib').href='data:application/x-bibtex;charset=utf-8,'+encodeURIComponent(document.querySelector('#citation code').textContent+'\n');
+const bibText=document.querySelector('#citation code').textContent+'\n';
+$('bib').href='data:application/x-bibtex;charset=utf-8,'+encodeURIComponent(bibText);
+function showCitation(copyFailed){
+ $('copy-help').hidden=!copyFailed;
+ $('citation').showModal();
+}
+$('view-citation').onclick=()=>showCitation(false);
+let copyTimer;
+$('cite').onclick=async()=>{
+ const bubble=$('copy-status');
+ clearTimeout(copyTimer);
+ bubble.textContent='';
+ try {
+  await navigator.clipboard.writeText(bibText);
+  bubble.textContent='BibTeX copied!';
+  copyTimer=setTimeout(()=>{bubble.textContent=''},2200);
+ } catch {
+  showCitation(true);
+ }
+};

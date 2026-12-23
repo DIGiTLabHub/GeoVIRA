@@ -19,12 +19,17 @@
  <div class="context">
   <div>Our research focuses on <b>GeoVIRA</b>, a framework for measuring angles on radiographs.
   <br><b>Check MedGemma’s draft.</b> In our local runs, MedGemma has often misidentified the exam or described the image incorrectly. Verify each finding against the radiograph.</div>
-  <button id="cite" aria-haspopup="dialog">Cite GeoVIRA</button>
+  <div class="cite-actions">
+   <button id="cite">Cite GeoVIRA</button>
+   <span id="copy-status" role="status"></span>
+   <button id="view-citation" aria-haspopup="dialog">View citation</button>
+  </div>
  </div>
 </section>
 <dialog id="citation" aria-labelledby="citation-title">
  <div class="bar"><strong id="citation-title">Suggested citation</strong><form method="dialog"><button>Close ✕</button></form></div>
  <div class="reference">
+  <p id="copy-help" hidden>Copy unavailable. Select the BibTeX below or download the file.</p>
   Hongcheng Jiang, Cheng Han, ZhiQiang Chen, Dianxiang Xu, Caleb Grote, and Sherwin Chan.
   <b>GeoVIRA: Geometry–Visual Interfaces for Radiographic Angle Measurement.</b>
   Accepted at the FABRIC Workshop, IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW), 2027.
